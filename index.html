@@ -286,10 +286,13 @@
     .polaroid figcaption { padding: .5rem 0 .7rem; text-align: center; font-family: var(--round); font-size: 1.05rem; }
     @media (max-width: 52rem) { .daily .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dog-card { grid-column: 1 / -1; } }
     @media (max-width: 42rem) { .daily .cards { grid-template-columns: 1fr; } .dog-grid { grid-template-columns: 1fr; } .polaroid { width: min(100%, 22rem); justify-self: center; } }
-    .yt-wrap { padding: .5rem; border-radius: .9rem; background: #fff; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
-    .yt-wrap[hidden] { display: none; }
-    .yt-wrap p { margin: 0 0 .35rem; font-size: .78rem; font-weight: 700; max-width: 220px; }
-    .yt-wrap iframe { display: block; width: 220px; height: 124px; border: 0; border-radius: .4rem; }
+    .now { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 1.5rem; align-items: center; margin-bottom: 1.2rem; padding: 1.2rem; border-radius: 1.1rem; background: #fff; border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+    .now[hidden] { display: none; }
+    .now .tag { display: inline-block; margin: 0; padding: 0 .65rem; border-radius: 99px; background: var(--ink); color: #fff; font-size: .82rem; font-weight: 700; }
+    .now h3 { margin: .4rem 0 .3rem; font-size: 1.35rem; }
+    .now p { margin: 0; color: var(--soft); }
+    .now iframe { display: block; width: 256px; height: 144px; border: 0; border-radius: .6rem; }
+    @media (max-width: 42rem) { .now { grid-template-columns: 1fr; } .now iframe { width: 100%; height: auto; aspect-ratio: 16 / 9; } }
   </style>
 </head>
 <body>
@@ -552,6 +555,14 @@
     </section>
     <section class="songs" id="songs" aria-labelledby="songs-title">
       <h2 id="songs-title">我喜歡聽的歌</h2>
+      <div class="now" id="ytWrap">
+        <div>
+          <p class="tag">網站背景音樂</p>
+          <h3>菊次郎的夏天《Summer》鋼琴版</h3>
+          <p>按右下角的按鈕就能播放或暫停，往下滑也會一直播。</p>
+        </div>
+        <div id="ytPlayer"></div>
+      </div>
       <p class="empty">歌單整理中，很快就會放上來！</p>
     </section>
   </main>
@@ -565,9 +576,7 @@
     </div>
   </div>
   <div class="bgm" role="region" aria-label="背景音樂">
-    <div class="yt-wrap" id="ytWrap" hidden><p>正在播放：菊次郎的夏天《Summer》鋼琴版</p><div id="ytPlayer"></div></div>
     <button type="button" id="bgmBtn" aria-pressed="false"><span id="bgmIcon" aria-hidden="true">♪</span> <span id="bgmText">播放背景音樂</span></button>
-    <a href="https://youtu.be/I-rzHBySupc" target="_blank" rel="noopener">在 YouTube 聽《Summer》 ↗</a>
   </div>
   <script>
   {
@@ -636,7 +645,7 @@
     window.onYouTubeIframeAPIReady = () => {
       try {
         yt = new YT.Player('ytPlayer', {
-          width: 220, height: 124, videoId: VID,
+          width: 256, height: 144, videoId: VID,
           playerVars: { playsinline: 1, rel: 0, loop: 1, playlist: VID },
           events: {
             onReady: () => { ytReady = true; if (on && !usingSynth) yt.playVideo(); },
@@ -656,11 +665,10 @@
       try {
         on = !on;
         if (on) {
-          if (!ytBad) { wrap.hidden = false; if (ytReady) yt.playVideo(); }
+          if (!ytBad) { if (ytReady) yt.playVideo(); }
           else await synthOn();
         } else {
           if (yt && ytReady) yt.pauseVideo();
-          wrap.hidden = true;
           await synthOff();
         }
         setUI();
