@@ -286,6 +286,10 @@
     .polaroid figcaption { padding: .5rem 0 .7rem; text-align: center; font-family: var(--round); font-size: 1.05rem; }
     @media (max-width: 52rem) { .daily .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dog-card { grid-column: 1 / -1; } }
     @media (max-width: 42rem) { .daily .cards { grid-template-columns: 1fr; } .dog-grid { grid-template-columns: 1fr; } .polaroid { width: min(100%, 22rem); justify-self: center; } }
+    .yt-wrap { padding: .5rem; border-radius: .9rem; background: #fff; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+    .yt-wrap[hidden] { display: none; }
+    .yt-wrap p { margin: 0 0 .35rem; font-size: .78rem; font-weight: 700; max-width: 220px; }
+    .yt-wrap iframe { display: block; width: 220px; height: 124px; border: 0; border-radius: .4rem; }
   </style>
 </head>
 <body>
@@ -561,8 +565,9 @@
     </div>
   </div>
   <div class="bgm" role="region" aria-label="背景音樂">
+    <div class="yt-wrap" id="ytWrap" hidden><p>正在播放：菊次郎的夏天《Summer》鋼琴版</p><div id="ytPlayer"></div></div>
     <button type="button" id="bgmBtn" aria-pressed="false"><span id="bgmIcon" aria-hidden="true">♪</span> <span id="bgmText">播放背景音樂</span></button>
-    <a href="https://www.youtube.com/results?search_query=%E4%B9%85%E7%9F%B3%E8%AE%93%20One%20Summer%27s%20Day" target="_blank" rel="noopener">聽原曲《One Summer's Day》 ↗</a>
+    <a href="https://youtu.be/I-rzHBySupc" target="_blank" rel="noopener">在 YouTube 聽《Summer》 ↗</a>
   </div>
   <script>
   {
@@ -585,7 +590,7 @@
   </script>
   <script>
   {
-    // 原創夏日風鋼琴循環（用瀏覽器即時合成，不使用任何版權音檔）
+    // 備用音樂：原創夏日風鋼琴循環（YouTube 無法播放時才使用）
     const btn = document.getElementById('bgmBtn'), txt = document.getElementById('bgmText'), icon = document.getElementById('bgmIcon');
     let ctx = null, master = null, on = false, nextT = 0, idx = 0, tick = null;
     const hz = n => 440 * 2 ** ((n - 69) / 12);
@@ -612,17 +617,52 @@
       }
     };
     const setUI = () => { btn.setAttribute('aria-pressed', on); txt.textContent = on ? '暫停背景音樂' : '播放背景音樂'; icon.textContent = on ? '❚❚' : '♪'; };
+    const synthOn = async () => {
+      if (!ctx) {
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
+        master = ctx.createGain(); master.gain.value = .8;
+        const dl = ctx.createDelay(); dl.delayTime.value = .28; const fb = ctx.createGain(); fb.gain.value = .25; const wet = ctx.createGain(); wet.gain.value = .3;
+        master.connect(ctx.destination); master.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(ctx.destination);
+      }
+      await ctx.resume(); nextT = ctx.currentTime + .1; clearInterval(tick); tick = setInterval(schedule, 100); usingSynth = true;
+    };
+    const synthOff = async () => { clearInterval(tick); if (ctx) await ctx.suspend(); usingSynth = false; };
+
+    // YouTube 播放器：播放《Summer》鋼琴版（由 YouTube 官方嵌入播放，網站本身不存放音檔）
+    const VID = 'I-rzHBySupc';
+    const wrap = document.getElementById('ytWrap');
+    let yt = null, ytReady = false, ytBad = false, usingSynth = false;
+    const fallback = () => { if (ytBad) return; ytBad = true; wrap.hidden = true; if (on) synthOn().catch(() => {}); };
+    window.onYouTubeIframeAPIReady = () => {
+      try {
+        yt = new YT.Player('ytPlayer', {
+          width: 220, height: 124, videoId: VID,
+          playerVars: { playsinline: 1, rel: 0, loop: 1, playlist: VID },
+          events: {
+            onReady: () => { ytReady = true; if (on && !usingSynth) yt.playVideo(); },
+            onError: fallback,
+            onStateChange: e => { if (e.data === 0 && on) { yt.seekTo(0); yt.playVideo(); } }
+          }
+        });
+      } catch (e) { fallback(); }
+    };
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    tag.onerror = fallback;
+    document.head.appendChild(tag);
+    setTimeout(() => { if (!ytReady) fallback(); }, 8000);
+
     btn.addEventListener('click', async () => {
       try {
-        if (!ctx) {
-          ctx = new (window.AudioContext || window.webkitAudioContext)();
-          master = ctx.createGain(); master.gain.value = .8;
-          const dl = ctx.createDelay(); dl.delayTime.value = .28; const fb = ctx.createGain(); fb.gain.value = .25; const wet = ctx.createGain(); wet.gain.value = .3;
-          master.connect(ctx.destination); master.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(ctx.destination);
-        }
         on = !on;
-        if (on) { await ctx.resume(); nextT = ctx.currentTime + .1; tick = setInterval(schedule, 100); }
-        else { clearInterval(tick); await ctx.suspend(); }
+        if (on) {
+          if (!ytBad) { wrap.hidden = false; if (ytReady) yt.playVideo(); }
+          else await synthOn();
+        } else {
+          if (yt && ytReady) yt.pauseVideo();
+          wrap.hidden = true;
+          await synthOff();
+        }
         setUI();
       } catch (e) { txt.textContent = '這個瀏覽器無法播放'; }
     });
