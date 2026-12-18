@@ -321,6 +321,18 @@
     .addr { display: inline-flex; gap: .3em; margin: -.35rem 0 .2rem 5rem; padding: .15rem .7rem; border-radius: 99px; background: #fff; border: 1.5px solid var(--ink); font-size: .85rem; text-decoration: none; color: var(--soft); }
     .addr:hover { background: var(--sun); color: var(--ink); }
     @media (max-width: 42rem) { .addr { margin-left: 4.4rem; font-size: .8rem; } }
+    .playlist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+    .playlist a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .8rem; align-items: center; height: 100%; padding: .75rem .9rem; border-radius: .9rem; background: #fff; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); text-decoration: none; transition: transform .15s, box-shadow .15s; }
+    .playlist a:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); background: var(--sun); }
+    .playlist .no { font-family: var(--round); font-size: 1.3rem; color: var(--coral); -webkit-text-stroke: .5px var(--ink); }
+    .playlist .st { display: grid; }
+    .playlist b { font-size: 1.02rem; line-height: 1.35; overflow-wrap: anywhere; }
+    .playlist small { color: var(--soft); font-size: .85rem; }
+    .playlist .yt { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--coral); color: #fff; font-size: .75rem; border: 2px solid var(--ink); }
+    .songs .lead { margin-top: 0; }
+    @media (max-width: 52rem) { .playlist { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 30rem) { .playlist { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .playlist a { transition: none; } }
   </style>
 </head>
 <body>
@@ -628,7 +640,24 @@
         </div>
         <div id="ytPlayer"></div>
       </div>
-      <p class="empty">歌單整理中，很快就會放上來！</p>
+      <p class="lead">最近常聽的 15 首日文歌，點歌名就能到 YouTube 聽。</p>
+      <ol class="playlist">
+        <li><a href="https://www.youtube.com/watch?v=x8VYWazR5mE" target="_blank" rel="noopener"><span class="no">01</span><span class="st"><b lang="ja">夜に駆ける</b><small lang="ja">YOASOBI</small></span><span class="yt" aria-hidden="true">▶</span></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=%E8%97%A4%E4%BA%95%E9%A2%A8%20%E3%81%8D%E3%82%89%E3%82%8A" target="_blank" rel="noopener"><span class="no">02</span><span class="st"><b lang="ja">きらり</b><small lang="ja">藤井風</small></span><span class="yt" aria-hidden="true">▶</span></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=Vaundy%20%E6%80%AA%E7%8D%A3%E3%81%AE%E8%8A%B1%E5%94%84" target="_blank" rel="noopener"><span class="no">03</span><span class="st"><b lang="ja">怪獣の花唄</b><small lang="ja">Vaundy</small></span><span class="yt" aria-hidden="true">▶</span></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=imase%20NIGHT%20DANCER" target="_blank" rel="noopener"><span class="no">04</span><span class="st"><b lang="ja">NIGHT DANCER</b><small lang="ja">imase</small></span><span class="yt" aria-hidden="true">▶</span></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=Creepy%20Nuts%20Bling-Bang-Bang-Born" target="_blank" rel="noopener"><span class="no">05</span><span class="st"><b lang="ja">Bling-Bang-Bang-Born</b><small lang="ja">Creepy Nuts</small></span><span class="yt" aria-hidden="true">▶</span></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=%E8%97%A4%E4%BA%95%E9%A2%A8%20%E6%BA%80%E3%81%A1%E3%81%A6%E3%82%86%E3%81%8F" target="_blank" rel="noopener"><span class="no">06</span><span class="st"><b lang="ja">満ちてゆく</b><small lang="ja">藤井風</small></span><span class="yt" aria-hidden="true">▶</span></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=%E3%81%82%E3%81%84%E3%81%BF%E3%82%87%E3%82%93%20%E3%83%9E%E3%83%AA%E3%83%BC%E3%82%B4%E3%83%BC%E3%83%AB%E3%83%89" target="_blank" rel="noopener"><span class="no">07</span><span class="st"><b lang="ja">マリーゴールド</b><small lang="ja">あいみょん</small></span><span class="yt" aria-hidden="true">▶</span></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=Official%E9%AB%AD%E7%94%B7dism%20Pretender" target="_blank" rel="noopener"><span class="no">08</span><span class="st"><b lang="ja">Pretender</b><small lang="ja">Official髭男dism</small></span><span class="yt" aria-hidden="true">▶</span></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB%20Lemon" target="_blank" rel="noopener"><span class="no">09</span><span class="st"><b lang="ja">Lemon</b><small lang="ja">米津玄師</small></span><span class="yt" aria-hidden="true">▶</span></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=back%20number%20%E9%AB%98%E5%B6%BA%E3%81%AE%E8%8A%B1%E5%AD%90%E3%81%95%E3%82%93" target="_blank" rel="noopener"><span class="no">10</span><span class="st"><b lang="ja">高嶺の花子さん</b><small lang="ja">back number</small></span><span class="yt" aria-hidden="true">▶</span></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=%E3%83%A8%E3%83%AB%E3%82%B7%E3%82%AB%20%E3%81%9F%E3%81%A0%E5%90%9B%E3%81%AB%E6%99%B4%E3%82%8C" target="_blank" rel="noopener"><span class="no">11</span><span class="st"><b lang="ja">ただ君に晴れ</b><small lang="ja">ヨルシカ</small></span><span class="yt" aria-hidden="true">▶</span></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=%E3%81%9A%E3%81%A3%E3%81%A8%E7%9C%9F%E5%A4%9C%E4%B8%AD%E3%81%A7%E3%81%84%E3%81%84%E3%81%AE%E3%81%AB%E3%80%82%20%E7%A7%92%E9%87%9D%E3%82%92%E5%99%9B%E3%82%80" target="_blank" rel="noopener"><span class="no">12</span><span class="st"><b lang="ja">秒針を噛む</b><small lang="ja">ずっと真夜中でいいのに。</small></span><span class="yt" aria-hidden="true">▶</span></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=Eve%20%E5%BB%BB%E5%BB%BB%E5%A5%87%E8%AD%9A" target="_blank" rel="noopener"><span class="no">13</span><span class="st"><b lang="ja">廻廻奇譚</b><small lang="ja">Eve</small></span><span class="yt" aria-hidden="true">▶</span></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=Aimer%20%E6%AE%8B%E9%9F%BF%E6%95%A3%E6%AD%8C" target="_blank" rel="noopener"><span class="no">14</span><span class="st"><b lang="ja">残響散歌</b><small lang="ja">Aimer</small></span><span class="yt" aria-hidden="true">▶</span></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=LiSA%20%E7%82%8E" target="_blank" rel="noopener"><span class="no">15</span><span class="st"><b lang="ja">炎</b><small lang="ja">LiSA</small></span><span class="yt" aria-hidden="true">▶</span></a></li>
+      </ol>
     </section>
   </main>
   <footer>© 陳奕璇・來自嘉義市</footer>
