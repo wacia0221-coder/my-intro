@@ -362,13 +362,14 @@
     @media (max-width: 52rem) { .daily .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; } .daily .cards .meme { grid-column: 1 / -1; grid-row: auto; max-width: 26rem; justify-self: center; width: 100%; } }
     @media (max-width: 42rem) { .daily .cards { grid-template-columns: 1fr; } .daily article { transform: none !important; } }
     .ai { background: var(--sky); border-bottom: 2px solid var(--ink); background-image: linear-gradient(rgba(255,255,255,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.35) 1px, transparent 1px); background-size: 28px 28px; }
-    .works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+    .works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
     .work { display: flex; flex-direction: column; gap: .5rem; }
     .work .num { margin: 0; align-self: flex-start; padding: 0 .7rem; border-radius: 99px; background: var(--ink); color: var(--sun); font-size: .85rem; font-weight: 700; }
     .work h3 { font-size: 1.6rem; margin: .2rem 0 0; }
     .work p:not(.num) { flex: 1; }
     .work .map { align-self: flex-start; background: var(--coral); color: #fff; }
     .work.soon { background: rgba(255,255,255,.55); border-style: dashed; box-shadow: none; }
+    @media (max-width: 52rem) { .works { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 42rem) { .works { grid-template-columns: 1fr; } }
     .fest { margin-top: 2.6rem; padding: clamp(1.2rem, 3vw, 2rem); border-radius: 1.3rem; background: #fff; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); }
     .fest h3 { display: inline-block; margin: 0 0 .4rem; padding: .1rem .9rem; border-radius: .6rem; background: var(--coral); color: #fff; font-size: clamp(1.3rem, 3vw, 1.7rem); transform: rotate(-1.5deg); }
@@ -744,6 +745,12 @@
           <h3>冰箱拯救者</h3>
           <p>幫你管理冰箱食材、減少浪費的網頁 App：越快過期的食材排越前面，可以拍照讓 AI 辨識食材，還會統計你最常浪費什麼，提醒下次少買。也能依照冰箱裡的東西推薦菜色和預算菜單。</p>
           <a class="map" href="https://wacia0221-coder.github.io/fridge-saver/" target="_blank" rel="noopener">開啟作品 <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="work">
+          <p class="num">作品 03</p>
+          <h3>智慧生活記帳管家</h3>
+          <p>可以跟另一半共用帳本的記帳 App：記錄消費、分帳結清、固定訂閱、卡片回饋和投資，還能用語音記帳、追蹤效期和願望清單，也可以讓 AI 小幫手幫忙讀寫帳本。開始使用前會先清楚說明資料存在哪、誰看得到。</p>
+          <a class="map" href="https://smart-ledger-delta.vercel.app/" target="_blank" rel="noopener">開啟作品 <span aria-hidden="true">↗</span></a>
         </article>
       </div>
     </section>
