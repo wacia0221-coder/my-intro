@@ -387,6 +387,12 @@
     .vs .yr.now { background: var(--sun); color: var(--ink); }
     .vs-mark { margin: 0; font-family: var(--round); font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--coral); -webkit-text-stroke: 1.5px var(--ink); }
     @media (max-width: 42rem) { .vs { grid-template-columns: 1fr; } .vs-mark { text-align: center; } }
+    .food-pic { margin: -1.3rem -1.3rem .4rem; border-bottom: 2px solid var(--ink); border-radius: 1rem 1rem 0 0; overflow: hidden; background: var(--paper); }
+    .food-pic[hidden] { display: none; }
+    .food-pic img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .food-pic figcaption { padding: .45rem .8rem; font-size: .8rem; line-height: 1.5; color: var(--soft); }
+    .food-pic figcaption a { color: var(--soft); font-size: .72rem; }
+    .mk .food-pic { margin-bottom: .6rem; }
   </style>
 </head>
 <body>
@@ -575,16 +581,19 @@
       <h3 class="group">嘉義必吃</h3>
       <div class="cards places">
           <article>
+            <figure class="food-pic"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/A_dish_of_cold_noodles_in_Taipei.jpg/960px-A_dish_of_cold_noodles_in_Taipei.jpg" alt="一盤淋上麻醬、配小黃瓜絲的台灣涼麵" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.hidden=true"><figcaption>示意圖：台灣涼麵（不是嘉義那家）<br><a href="https://commons.wikimedia.org/wiki/File:A_dish_of_cold_noodles_in_Taipei.jpg" target="_blank" rel="noopener">照片：ThomasYehYeh・CC BY-SA 4.0・維基共享資源</a></figcaption></figure>
             <h3>美乃滋涼麵</h3>
             <p>嘉義人的涼麵一定要淋美乃滋！冰涼的麵條拌上甜甜的美乃滋和醬汁，夏天吃最過癮。</p>
             <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%98%89%E7%BE%A9%20%E7%BE%8E%E4%B9%83%E6%BB%8B%E6%B6%BC%E9%BA%B5" target="_blank" rel="noopener">在地圖上看 <span aria-hidden="true">↗</span></a>
           </article>
           <article>
+            <figure class="food-pic"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Food_%2840699417355%29.jpg/960px-Food_%2840699417355%29.jpg" alt="一鍋放滿炸魚頭、豆皮和白菜的沙鍋魚頭" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.hidden=true"><figcaption>示意圖：沙鍋魚頭<br><a href="https://commons.wikimedia.org/wiki/File:Food_(40699417355).jpg" target="_blank" rel="noopener">照片：bryan... from Taipei・CC BY-SA 2.0・維基共享資源</a></figcaption></figure>
             <h3>林聰明沙鍋魚頭</h3>
             <p>中央噴水池旁的老字號，湯頭有扁魚和白菜的甜味，配上炸過的魚頭，常常要排隊。</p>
             <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9E%97%E8%81%B0%E6%98%8E%E6%B2%99%E9%8D%8B%E9%AD%9A%E9%A0%AD" target="_blank" rel="noopener">在地圖上看 <span aria-hidden="true">↗</span></a>
           </article>
           <article>
+            <figure class="food-pic"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Bowl_of_Chiayi_turkey_rice_2006-10-07.jpg/960px-Bowl_of_Chiayi_turkey_rice_2006-10-07.jpg" alt="一碗鋪滿火雞肉絲、配黃色醃蘿蔔的嘉義火雞肉飯" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.hidden=true"><figcaption>嘉義噴水火雞肉飯<br><a href="https://commons.wikimedia.org/wiki/File:Bowl_of_Chiayi_turkey_rice_2006-10-07.jpg" target="_blank" rel="noopener">照片：Cheng-en Cheng・CC BY-SA 2.0・維基共享資源</a></figcaption></figure>
             <h3>火雞肉飯</h3>
             <p>嘉義最有代表性的味道，白飯鋪上火雞肉絲，再淋一匙雞油和醬汁，簡單卻吃不膩。</p>
             <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%98%89%E7%BE%A9%20%E7%81%AB%E9%9B%9E%E8%82%89%E9%A3%AF" target="_blank" rel="noopener">在地圖上看 <span aria-hidden="true">↗</span></a>
@@ -670,6 +679,7 @@
           <div class="btns"><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BD%8C%E9%99%80%E5%A4%9C%E5%B8%82%20%E5%98%89%E7%BE%A9" target="_blank" rel="noopener">地圖 <span aria-hidden="true">↗</span></a><a class="map ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%BD%8C%E9%99%80%E5%A4%9C%E5%B8%82%20%E5%98%89%E7%BE%A9" target="_blank" rel="noopener">怎麼去 <span aria-hidden="true">↗</span></a></div>
         </article>
         <article class="mk">
+          <figure class="food-pic"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/%E6%96%87%E5%8C%96%E8%B7%AF%E5%A4%9C%E5%B8%8220180217.jpg/960px-%E6%96%87%E5%8C%96%E8%B7%AF%E5%A4%9C%E5%B8%8220180217.jpg" alt="夜晚燈火通明、擠滿人潮的嘉義文化路夜市" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.hidden=true"><figcaption>晚上人潮滿滿的文化路夜市<br><a href="https://commons.wikimedia.org/wiki/File:%E6%96%87%E5%8C%96%E8%B7%AF%E5%A4%9C%E5%B8%8220180217.jpg" target="_blank" rel="noopener">照片：Shouji Hasegawa・CC0・維基共享資源</a></figcaption></figure>
           <h3>文化路夜市</h3>
           <p class="when">每天約 15:30–23:00（每攤時間不同）<br>西區文化路，嘉義最有名的美食街</p>
           <p class="tag">必吃清單（點店名看地圖）</p>
