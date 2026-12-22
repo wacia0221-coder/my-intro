@@ -393,7 +393,12 @@
     .food-pic img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
     .food-pic figcaption { padding: .45rem .8rem; font-size: .8rem; line-height: 1.5; color: var(--soft); }
     .food-pic figcaption a { color: var(--soft); font-size: .72rem; }
-    .mk .food-pic { margin-bottom: .6rem; }
+    .night-pic { margin: 0 0 1.6rem; border: 2px solid var(--ink); border-radius: 1.1rem; overflow: hidden; background: var(--paper); box-shadow: 6px 6px 0 var(--sun); transform: rotate(-.6deg); }
+    .night-pic[hidden] { display: none; }
+    .night-pic img { display: block; width: 100%; aspect-ratio: 21 / 8; object-fit: cover; object-position: center 60%; }
+    .night-pic figcaption { padding: .45rem .9rem; font-size: .8rem; line-height: 1.5; color: var(--soft); }
+    .night-pic figcaption a { color: var(--soft); font-size: .72rem; }
+    @media (max-width: 42rem) { .night-pic img { aspect-ratio: 16 / 10; } }
     .slide .food-pic img { aspect-ratio: 16 / 10; }
   </style>
 </head>
@@ -675,6 +680,7 @@
     <section class="night" id="night" aria-labelledby="night-title">
       <h2 id="night-title">晚上來嘉義逛夜市</h2>
       <p class="lead">嘉義的晚上最熱鬧！這兩個夜市是我最常去的，照著我的清單吃就對了。</p>
+      <figure class="night-pic"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/%E6%96%87%E5%8C%96%E8%B7%AF%E5%A4%9C%E5%B8%8220180217.jpg/960px-%E6%96%87%E5%8C%96%E8%B7%AF%E5%A4%9C%E5%B8%8220180217.jpg" alt="夜晚燈火通明、擠滿人潮的嘉義文化路夜市" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.hidden=true"><figcaption>晚上人潮滿滿的文化路夜市<br><a href="https://commons.wikimedia.org/wiki/File:%E6%96%87%E5%8C%96%E8%B7%AF%E5%A4%9C%E5%B8%8220180217.jpg" target="_blank" rel="noopener">照片：Shouji Hasegawa・CC0・維基共享資源</a></figcaption></figure>
       <div class="markets">
         <article class="mk dark">
           <h3>彌陀夜市</h3>
@@ -688,7 +694,6 @@
           <div class="btns"><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BD%8C%E9%99%80%E5%A4%9C%E5%B8%82%20%E5%98%89%E7%BE%A9" target="_blank" rel="noopener">地圖 <span aria-hidden="true">↗</span></a><a class="map ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%BD%8C%E9%99%80%E5%A4%9C%E5%B8%82%20%E5%98%89%E7%BE%A9" target="_blank" rel="noopener">怎麼去 <span aria-hidden="true">↗</span></a></div>
         </article>
         <article class="mk">
-          <figure class="food-pic"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/%E6%96%87%E5%8C%96%E8%B7%AF%E5%A4%9C%E5%B8%8220180217.jpg/960px-%E6%96%87%E5%8C%96%E8%B7%AF%E5%A4%9C%E5%B8%8220180217.jpg" alt="夜晚燈火通明、擠滿人潮的嘉義文化路夜市" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.hidden=true"><figcaption>晚上人潮滿滿的文化路夜市<br><a href="https://commons.wikimedia.org/wiki/File:%E6%96%87%E5%8C%96%E8%B7%AF%E5%A4%9C%E5%B8%8220180217.jpg" target="_blank" rel="noopener">照片：Shouji Hasegawa・CC0・維基共享資源</a></figcaption></figure>
           <h3>文化路夜市</h3>
           <p class="when">每天約 15:30–23:00（每攤時間不同）<br>西區文化路，嘉義最有名的美食街</p>
           <p class="tag">必吃清單（點店名看地圖）</p>
